@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Herrería y Aluminio | Instalaciones Profesionales</title>
+     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+       <header>
+    <nav>
+        <div class="logo">Herrería Profesional</div>
+        <ul>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#menuGaleria">Galería</a></li>
+            <li><a href="tel:+528126073158" class="btn-call">Llamar</a></li>
+        </ul>
+    </nav>
+</header>
+
+    <section id="hero">
+        <div class="hero-content">
+            <h1>Soluciones en Aluminio y Herrería</h1>
+            <p>Trabajos con contrato legal y 1 año de garantía por escrito.</p>
+        </div>
+    </section>
+
+     <section id="servicios">
+    <h2 id="titulo-saludo">Lo que ofrecemos</h2>
+    
+     <div class="contenedor-servicios">
+        <div class="servicio-card">
+            <h3>Aluminio Residencial</h3>
+            <p>Ventanas de 2 y 3 pulgadas, cristal filtrasol y acabados en blanco o negro.</p>
+        </div>
+
+        <div class="servicio-card">
+            <h3>Herrería Fina</h3>
+            <p>Puertas corredizas, protecciones y estructuras reforzadas.</p>
+        </div>
+
+        <div class="servicio-card">
+            <h3>Seguridad Legal</h3>
+            <p>Cada trabajo incluye un contrato firmado para tu tranquilidad.</p>
+        </div>
+
+    </div>
+</section>
+
+   <section id="galeria" class="galeria">
+    
+    <button class="galeria-toggle" id="btnToggleGaleria">
+        Nuestra Galería de Proyectos 
+        <span class="flecha">&#9662;</span> </button>
+
+    <div class="galeria-desplegable" id="menuGaleria">
+        <div class="grid-fotos">
+
+            <div class="galeria-item">
+                <img src="img/ventana2.jpg" alt="Ventana">
+                <div class="overlay"><span>Ventana Residencial</span></div>
+            </div>
+
+            <div class="galeria-item">
+                <img src="img/ventana1.jpg" alt="Herrería">
+                <div class="overlay"><span>Herrería de Diseño</span></div>
+            </div>
+
+            </div>
+    </div>
+
+</section>
+
+        <section id="sobre-nosotros" class="sobre-nosotros">
+    
+    <button class="nosotros-toggle" id="btnToggleNosotros">
+        Nuestra Historia (Sobre Nosotros)
+        <span class="flecha">&#9662;</span>
+    </button>
+
+    <div class="nosotros-desplegable" id="menuNosotros">
+        <div class="historia-contenido">
+            <h3>El Origen del Maestro</h3>
+            <p>Nacido con el sonido del metal de fondo, el maestro Jesús Melitón descubrió desde joven en su tierra natal que moldear el hierro y el aluminio no era solo un trabajo, era su auténtico oficio y pasión: su mero mole.</p>
+            
+            <p>Aprendiendo desde abajo, observando con paciencia el lenguaje del fuego y la precisión del corte, fue puliendo una técnica que hoy garantiza instalaciones firmes y acabados finos. Lo que empezó como curiosidad se convirtió en años de experiencia, entregando seguridad y calidad en cada hogar.</p>
+        </div>
+    </div>
+
+</section>
+
+
+    <footer>
+        <p>&copy; 2026 Herrería Profesional - Instalaciones Garantizadas</p>
+    </footer>
+
+      <div class="contacto-flotante-container">
+    
+    <div class="opciones-contacto" id="menuContacto">
+        <a href="https://www.facebook.com/share/1ELbnWD5i4/" target="_blank" class="btn-red facebook" title="Facebook">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/2021_Facebook_icon.svg" alt="Facebook">
+        </a>
+        <a href="https://wa.me/528126073158?text=Hola!%20Me%20interesa%20una%20cotización" target="_blank" class="btn-red whatsapp" title="WhatsApp">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+        </a>
+    </div>
+
+     <!-- VISOR LIGHTBOX PARA FOTOS EN GRANDE -->
+<div id="lightbox" class="lightbox-overlay">
+    <span class="lightbox-cerrar">&times;</span>
+    <img class="lightbox-imagen" id="lightboxImg" src="" alt="Trabajo en grande">
+    <!-- El nuevo contenedor para el título de la foto -->
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+</div>
+
+    <button class="btn-contacto-principal" id="btnContactoPrincipal" title="Contactar">
+        <span class="icono-abrir">&#9889;</span>
+        <span class="icono-cerrar" style="display: none;">&times;</span>
+    </button>
+    
+</div>
+
+	
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    // === 1. EFECTO DE LAS TARJETAS (LO QUE YA TENÍAS) ===
+    const tarjetas = document.querySelectorAll('.servicio-card');
+
+    tarjetas.forEach(tarjeta => {
+        tarjeta.classList.add('visible');
+        
+        tarjeta.addEventListener('touchstart', () => {
+            tarjeta.style.transform = 'scale(0.95)';
+            tarjeta.style.boxShadow = '0 2px 5px rgba(0,0,0,0.1)';
+        });
+
+        tarjeta.addEventListener('touchend', () => {
+            tarjeta.style.transform = 'scale(1)';
+            tarjeta.style.boxShadow = '0 8px 25px rgba(230, 126, 34, 0.2)';
+        });
+    });
+
+    // === 2. EFECTO TOGGLE DE LA GALERÍA ===
+    const btnToggle = document.getElementById('btnToggleGaleria');
+    const menuGaleria = document.getElementById('menuGaleria');
+
+    // Verificamos que el botón exista en el HTML antes de meterle el evento
+    if (btnToggle && menuGaleria) {
+        btnToggle.addEventListener('click', () => {
+            menuGaleria.classList.toggle('abierto');
+            btnToggle.classList.toggle('activo');
+        });
+    }
+     
+        // === 3. EJERCICIO: SALUDO DINÁMICO POR HORARIO ===
+    const titulo = document.getElementById('titulo-saludo');
+    if (titulo) {
+        const hora = new Date().getHours(); // Revisa la hora del celular
+        
+        if (hora >= 6 && hora < 12) {
+            titulo.textContent = "¡Buenos días! Conoce lo que ofrecemos";
+        } else if (hora >= 12 && hora < 19) {
+            titulo.textContent = "¡Buenas tardes! Conoce lo que ofrecemos";
+        } else {
+            titulo.textContent = "¡Buenas noches! Conoce lo que ofrecemos";
+        }
+    }
+
+     // === 4. EFECTO TOGGLE DE "SOBRE NOSOTROS" ===
+    const btnNosotros = document.getElementById('btnToggleNosotros');
+    const menuNosotros = document.getElementById('menuNosotros');
+
+    if (btnNosotros && menuNosotros) {
+        btnNosotros.addEventListener('click', () => {
+            menuNosotros.classList.toggle('abierto');
+            btnNosotros.classList.toggle('activo');
+        });
+    }
+
+        // === 5. MENÚ FLOTANTE DE CONTACTO ===
+    const btnContacto = document.getElementById('btnContactoPrincipal');
+    const menuContacto = document.getElementById('menuContacto');
+    
+    if (btnContacto && menuContacto) {
+        const iconoAbrir = btnContacto.querySelector('.icono-abrir');
+        const iconoCerrar = btnContacto.querySelector('.icono-cerrar');
+
+        btnContacto.addEventListener('click', () => {
+            // Abre o cierra el menú vertical
+            menuContacto.classList.toggle('mostrar');
+
+            // Intercambia el icono de burbuja por una 'X'
+            if (menuContacto.classList.contains('mostrar')) {
+                iconoAbrir.style.display = 'none';
+                iconoCerrar.style.display = 'block';
+                btnContacto.style.backgroundColor = '#e67e22'; // Cambia a tu naranja cuando se abre
+            } else {
+                iconoAbrir.style.display = 'block';
+                iconoCerrar.style.display = 'none';
+                btnContacto.style.backgroundColor = '#2c3e50'; // Vuelve al azul original
+            }
+        });
+    }
+
+          // === 6. LIGHTBOX PARA LA GALERÍA ===
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption'); // <--- Capturamos el nuevo elemento
+    const btnCerrarLightbox = document.querySelector('.lightbox-cerrar');
+    
+    // Ahora escuchamos el click en todo el contenedor del item de la galería
+    const itemsGaleria = document.querySelectorAll('.galeria-item');
+
+    if (lightbox && lightboxImg) {
+        itemsGaleria.forEach(item => {
+            item.style.cursor = 'pointer';
+            
+            item.addEventListener('click', () => {
+                const img = item.querySelector('img');
+                const texto = item.querySelector('.overlay span'); // <--- Busca las letras "Ventana Residencial"
+                
+                lightboxImg.src = img.src; // Pone la foto
+                
+                if (texto && lightboxCaption) {
+                    lightboxCaption.textContent = texto.textContent; // <--- ¡Clona el texto en el Lightbox!
+                }
+                
+                lightbox.classList.add('activo');
+            });
+        });
+
+        // Cerrar al tocar la 'X'
+        btnCerrarLightbox.addEventListener('click', () => {
+            lightbox.classList.remove('activo');
+        });
+
+        // Cerrar también si tocan el fondo negro
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                lightbox.classList.remove('activo');
+            }
+        });
+    }
+   
+});
+</script>
+
+</body>
+</html>

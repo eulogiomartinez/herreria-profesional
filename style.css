@@ -1,0 +1,518 @@
+    html {
+    scroll-behavior: smooth;
+}
+
+
+ 	/* 1. Configuración General */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+
+body {
+    background-color: #f4f4f4;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* 2. Navegación */
+header {
+    background: #2c3e50; /* Gris Oxford */
+    color: #fff;
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px; /* Espacio a los lados */
+    height: 70px;    /* Un poco más de altura para que respire */
+    background-color: #2c3e50; /* El color oscuro del header */
+}
+
+nav ul {
+    display: flex;
+    align-items: center;
+    gap: 25px; /* <--- ESTO separa las letras para que no estén juntas */
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Estilo unificado para Servicios, Galería y Llamar */
+nav ul li a, .btn-call {
+    font-size: 0.9rem;
+    font-weight: 600;         /* Un poquito más de grosor (Negrita sutil) */
+    text-transform: uppercase; /* En MAYÚSCULAS se ve más profesional */
+    letter-spacing: 1px;      /* Separa un poco las letras entre sí */
+    text-decoration: none;
+    color: white;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+/* Resaltado al tocar o pasar el mouse */
+nav ul li a:hover, .btn-call:hover {
+    color: #e67e22;         
+    transform: translateY(-2px); 
+}
+
+
+/* 3. Hero (Sección Principal) */
+#hero {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('img/hero.jpg'); 
+    background-size: cover;
+    background-position: center;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+}
+
+
+.hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+/* Sección de Servicios */
+#servicios {
+    padding: 60px 20px;
+    background-color: #f8f9fa; /* Gris muy claro para contrastar con la galería */
+    text-align: center;
+}
+
+.contenedor-servicios {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Tarjeta de Servicio Individual */
+.servicio-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 30px 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    border-bottom: 4px solid #e67e22; /* Detalle naranja abajo */
+    margin-bottom: 10px;
+    
+    /* Estado inicial corregido para móviles */
+    opacity: 0;
+    transform: translateY(20px); /* Un salto más corto para que el cel lo note rápido */
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    visibility: visible; 
+}
+
+/* Clase que activará JavaScript al hacer scroll */
+.servicio-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.servicio-card h3 {
+    color: #2c3e50;
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.servicio-card p {
+    color: #555;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+
+/* Galería Estilo Catálogo Profesional */
+#galeria {
+    padding: 60px 20px;
+    background-color: #ffffff; /* Fondo limpio para que resalte el aluminio */
+    text-align: center;
+}
+
+.grid-fotos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.galeria-item {
+    position: relative;
+    overflow: hidden; /* Esto mantiene el zoom dentro del cuadro */
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    height: 300px;
+}
+
+.galeria-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    display: block;
+}
+
+/* Efecto de Zoom Profesional */
+.galeria-item:hover img {
+    transform: scale(1.1);
+}
+
+/* El texto que aparece sobre la foto */
+.overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(44, 62, 80, 0.85); /* Azul oscuro elegante con transparencia */
+    color: white;
+    padding: 15px;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+}
+
+.galeria-item:hover .overlay {
+    transform: translateY(0);
+}
+
+
+/* 6. Footer */
+footer {
+    background: #222;
+    color: #fff;
+    text-align: center;
+    padding: 20px 0;
+}
+
+@media (max-width: 600px) {
+    .hero-content h1 {
+        font-size: 1.8rem;
+    }
+    nav {
+        flex-direction: column;
+    }
+    nav ul {
+        margin-top: 10px;
+    }
+}
+
+
+/* Botón del Toggle */
+.galeria-toggle {
+    width: 85%;
+    max-width: 500px; /* Para que no se vea gigante en pantallas grandes */
+    background-color: #2c3e50; /* El azul oscuro de tu marca */
+    color: white;
+    border: none;
+    padding: 15px 20px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px auto 10px auto;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: background 0.3s ease;
+}
+
+.galeria-toggle:active {
+    background-color: #1a252f; /* Se oscurece un poco al tocarlo */
+}
+
+/* Animación de la flecha */
+.galeria-toggle .flecha {
+    transition: transform 0.3s ease;
+    font-size: 1.2rem;
+}
+
+/* Clase que JS activará para rotar la flecha */
+.galeria-toggle.activo .flecha {
+    transform: rotate(180deg); /* La flecha apunta hacia arriba */
+}
+
+/* Contenedor colapsable */
+.galeria-desplegable {
+    max-height: 0; /* Cerrado por defecto */
+    overflow: hidden;
+    transition: max-height 0.5s ease-out; /* Deslizamiento suave */
+    opacity: 0;
+    transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1), 
+                opacity 0.4s ease-in-out;
+}
+
+/* Clase que JS activará para mostrar las fotos */
+.galeria-desplegable.abierto {
+    max-height: 1200px; /* Un tamaño grande para que quepan todas las fotos */
+    opacity: 1;
+}
+
+/* Botón del Toggle de Nosotros */
+.nosotros-toggle {
+    width: 85%;
+    max-width: 500px;
+    background-color: #2c3e50; /* Azul oscuro */
+    color: white;
+    border: none;
+    padding: 15px 20px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin:  20px auto 10px auto;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: background 0.3s ease;
+}
+
+.nosotros-toggle:active {
+    background-color: #1a252f;
+}
+
+/* Animación de la flecha */
+.nosotros-toggle .flecha {
+    transition: transform 0.3s ease;
+    font-size: 1.2rem;
+}
+
+.nosotros-toggle.activo .flecha {
+    display: inline-block;
+    transform: rotate(180deg);
+}
+
+/* Contenedor colapsable de la historia */
+.nosotros-desplegable {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1), 
+                opacity 0.4s ease-in-out;
+}
+
+/* Cuando JS lo activa */
+.nosotros-desplegable.abierto {
+    max-height: 600px; /* Altura suficiente para el texto */
+    opacity: 1;
+}
+
+.historia-contenido {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 8px; /* Redondea toda la caja gris de forma limpia */
+    position: relative; /* Esto le avisa al navegador que controle lo que hay dentro */
+}
+
+/* LA LÍNEA MODERNA: Creamos una barra naranja horizontal debajo del título */
+.historia-contenido h3::after {
+    content: '';
+    display: block;
+    width: 100%; /* El largo de la barrita */
+    height: 4px;  /* El grosor de la barrita */
+    background-color: #e67e22; /* Tu color naranja insignia */
+    margin-top: 8px; /* Separación con el texto del título */
+    border-radius: 2px; /* ¡Esta sí se redondea perfecto en los extremos! */
+}
+
+.historia-contenido h3 {
+    margin-top: 0;
+    color: #2c3e50;
+}
+
+.historia-contenido p {
+    line-height: 1.6;
+    color: #555;
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+}
+
+/* Contenedor padre fijo en la esquina */
+.contacto-flotante-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px; /* Espacio entre los botones al abrirse */
+    animation: fadeIn 1s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* El botón circular principal */
+.btn-contacto-principal {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #2c3e50; /* Tu azul oscuro insignia */
+    color: white;
+    border: none;
+    font-size: 28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    transition: transform 0.2s ease, background-color 0.3s ease;
+    animation: latido 3s ease-in-out infinite; 
+}
+
+/* Animación de latido sutil */
+@keyframes latido {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    14% {
+        transform: scale(1.08); /* Se agranda un poquito */
+        box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+    }
+    28% {
+        transform: scale(1); /* Regresa */
+    }
+    42% {
+        transform: scale(1.08); /* Segundo latido rápido */
+        box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+    }
+    70% {
+        transform: scale(1); /* Se queda en su tamaño normal el resto del tiempo */
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+}
+
+
+.btn-contacto-principal:active {
+    transform: scale(0.9);
+}
+
+/* Caja contenedora de las redes */
+.opciones-contacto {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+                opacity 0.3s ease, 
+                visibility 0.3s;
+}
+
+
+.opciones-contacto.mostrar {
+    max-height: 150px; 
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Botones de las redes individuales */
+.btn-red {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transition: transform 0.2s ease;
+}
+
+.btn-red img {
+    width: 28px;
+    height: 28px;
+}
+
+.btn-red:active {
+    transform: scale(0.9);
+}
+
+/* Colores de fondo específicos */
+.btn-red.whatsapp {
+    background-color: #25D366;
+}
+.btn-red.facebook {
+    background-color: #1877F2;
+}
+
+/* El fondo oscuro que cubre toda la pantalla */
+.lightbox-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9); /* Negro profundo con transparencia */
+    z-index: 2000; /* Por encima de la barra de navegación y del rayito */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+/* Cuando se activa el Lightbox */
+.lightbox-overlay.activo {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* La imagen expandida */
+.lightbox-imagen {
+    max-width: 90%;
+    max-height: 80%;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    transform: scale(0.95);
+    transition: transform 0.3s ease;
+}
+
+/* Efecto de zoom suave al abrirse */
+.lightbox-overlay.activo .lightbox-imagen {
+    transform: scale(1);
+}
+
+/* El botón de cerrar (X) */
+.lightbox-cerrar {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    color: white;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    user-select: none;
+}
+
+.lightbox-caption {
+    position: absolute;
+    bottom: 40px;
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 500;
+    text-align: center;
+    background-color: rgba(44, 62, 80, 0.85); /* El mismo azul de tu marca con transparencia */
+    padding: 8px 20px;
+    border-radius: 20px;
+    margin: 0;
+}
